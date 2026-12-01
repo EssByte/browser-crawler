@@ -220,6 +220,16 @@ class CliTests(Base):
         if os.name == "posix":
             self.assertEqual(target.stat().st_mode & 0o777, 0o600)
 
+    def test_list_profiles(self):
+        code, out, _ = self.run_cli("--list-profiles", "--format", "json")
+        self.assertEqual(code, 0)
+        listed = {p["directory"]: p for p in json.loads(out)}
+        self.assertEqual(listed["Default"]["email"], "me@example.com")
+        self.assertEqual(listed["Profile 1"]["label"], "Work")
+        code, out, _ = self.run_cli("--list-profiles")
+        self.assertIn("Personal (me@example.com)", out)
+        self.assertIn("Profile 1", out)
+
     def test_no_matches_message(self):
         _, out, _ = self.run_cli("--search", "zzzz-nothing")
         self.assertIn("No matching history", out)

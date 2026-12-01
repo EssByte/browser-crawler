@@ -13,13 +13,25 @@ Python 3.9+ and [`rich`](https://github.com/Textualize/rich):
 pip install -r requirements.txt
 ```
 
+## Interactive mode
+
+```bash
+python chrome_history.py -i
+```
+
+Walks you through it: which Profiles, Visits / URL entries / everything, how far back, an
+optional text filter, whether to include visits synced from other devices, and whether to show
+the result in the terminal or save it as CSV or JSON (you pick the file name; existing files are
+never overwritten without asking). It prints the equivalent command at the end so you can rerun
+it without the questions. Ctrl-C at any point cancels without reading or writing anything.
+
 ## Usage
 
 ```bash
 python chrome_history.py                      # newest 50 Visits, as a table
 python chrome_history.py --limit 0            # everything
 python chrome_history.py --search github --since 2026-11-01
-python chrome_history.py --profile work       # folder, name or email contains "work"
+python chrome_history.py --profile Work --profile Default   # folder, name or email; repeatable
 python chrome_history.py --urls               # one row per URL with visit count
 python chrome_history.py --local-only         # hide Visits synced from other devices
 python chrome_history.py --format csv --output history.csv
@@ -29,7 +41,9 @@ python chrome_history.py --full               # wrap long titles/URLs instead of
 | Option | Meaning |
 |---|---|
 | `--since DATE`, `--until DATE` | `YYYY-MM-DD` or ISO datetime, in UTC. A bare `--until` date includes that whole day. |
-| `--profile NAME` | Only Profiles whose folder name, display name or email contains `NAME`. |
+| `-i`, `--interactive` | Ask the questions step by step (other filter flags are ignored). |
+| `--list-profiles` | List the Profiles found (`--format json` for scripts) and exit. |
+| `--profile NAME` | Only Profiles matching `NAME` by folder, display name or email (exact match first, else partial). Repeatable. |
 | `--search TEXT` | Only entries whose URL or title contains `TEXT`. |
 | `--limit N` | Max rows (default 50, `0` = no limit). |
 | `--urls` | URL Entry summary (visit count, last visit) instead of individual Visits. |
@@ -41,6 +55,11 @@ python chrome_history.py --full               # wrap long titles/URLs instead of
 
 Times are shown in UTC. CSV and JSON also include `raw_timestamp` (Chrome's microseconds since
 1601-01-01) and a `source` column: `local`, `synced`, `extension` or `imported`.
+
+## For AI agents
+
+`.claude/skills/chrome-history/SKILL.md` teaches an agent how to run this tool: which questions to
+ask the user, the non-interactive flags to use, and how to report back.
 
 ## Limits
 
