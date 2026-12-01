@@ -464,7 +464,10 @@ def render_table(rows: list[dict], urls_mode: bool, full: bool,
         console.print("No matching history.")
         return
     console.print(build_table(rows, urls_mode, full, console.width))
-    label = "URL entries" if urls_mode else "visits"
+    if urls_mode:
+        label = "URL entry" if len(rows) == 1 else "URL entries"
+    else:
+        label = "visit" if len(rows) == 1 else "visits"
     console.print(f"{len(rows)} {label}", style="dim")
 
 

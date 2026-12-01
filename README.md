@@ -52,7 +52,12 @@ Times are shown in UTC. CSV and JSON also include `raw_timestamp` (Chrome's micr
 ## Tests
 
 ```bash
-python -m unittest discover -s tests
+python -m unittest discover -s tests          # unit + end-to-end
+python -m unittest tests/test_chrome_history.py   # unit only
 ```
 
-Tests build a fake Chrome directory; no real history is used.
+- **Unit tests** build a fake Chrome directory; no real history is used.
+- **End-to-end tests** (`tests/e2e/`) drive a real Chromium (same History format as Chrome)
+  through several Profiles with Playwright, then read the result with the CLI, including while
+  the browser is still running. They need `node` and `playwright` with Chromium installed and
+  are skipped automatically otherwise.
